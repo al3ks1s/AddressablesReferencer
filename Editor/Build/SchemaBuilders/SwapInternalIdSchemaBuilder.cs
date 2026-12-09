@@ -108,7 +108,7 @@ namespace AddressableReferencer.Editor.Build.SchemaBuilders
             if (AddressableReferencerDefaultObject.Settings.UseBaseGameBuiltinAssets)
             {
                 bool stripHashFromBundleLocation = false;
-                var sharedBundle = aaContext.Settings.SharedBundleSettings == SharedBundleSettings.DefaultGroup ? aaContext.Settings.DefaultGroup : aaContext.Settings.GetSharedBundleGroup();
+                var sharedBundle = aaContext.Settings.GetSharedBundleGroup();
 
                 if (sharedBundle.HasSchema<BundledAssetGroupSchema>())
                     stripHashFromBundleLocation = sharedBundle.GetSchema<BundledAssetGroupSchema>().BundleNaming == BundledAssetGroupSchema.BundleNamingStyle.NoHash;
