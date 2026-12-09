@@ -139,65 +139,66 @@ namespace UnityEditor.AddressableAssets.Settings.GroupSchemas
         /// <inheritdoc/>
         public override void OnGUI()
         {
-
-            if (Group.HasSchema<BundledAssetGroupSchema>() && IsBuildVarExcluded(Group.GetSchema<BundledAssetGroupSchema>().BuildPath.GetName(Group.Settings)))
-            {
-                AddressablesGUIUtility.DrawErrorBoxWithLink(
-                    $"This group is using one of the forbidden Build Path variables (or <custom>) : [{Group.GetSchema<BundledAssetGroupSchema>().BuildPath.GetName(Group.Settings)}], consider using a specific Build Path Variable for it.",
-                    "Read more...",
-                    "https://github.com/al3ks1s/AddressablesReferencer/blob/main/Documentation~/Addressables%20Referencer%20Usage.md#export-catalog-to-build-location-schema");
-                GUILayout.Space(6);
-            }
-
-            if (!AreSchemaSynchronized())
-            {
-
-                var unSyncGroups = AddressableAssetSettingsDefaultObject.Settings.groups
-                    .Where(g => g != null)
-                    .Where(g => g.HasSchema<ExportCatalogSchema>() && g.HasSchema<BundledAssetGroupSchema>())
-                    .Where(g => g.GetSchema<BundledAssetGroupSchema>().BuildPath.Id == Group.GetSchema<BundledAssetGroupSchema>().BuildPath.Id)
-                    .ToList();
-
-
-                AddressablesGUIUtility.DrawErrorBoxWithLink(
-                    $"The groups [{string.Join(", ", unSyncGroups.Except(new List<AddressableAssetGroup>() { unSyncGroups.Last() }).Select(g => g.Name))} and {unSyncGroups.Last().Name}] have the same Build Path Variable but different export options. The build pipeline will merge them into the broadest possible options. Please synchronize your Export Schemas to avoid unexpected errors.",
-                    "Read more...",
-                    "https://github.com/al3ks1s/AddressablesReferencer/blob/main/Documentation~/Addressables%20Referencer%20Usage.md#export-catalog-to-build-location-schema");
-                GUILayout.Space(6);
-            }
-
-            var exportEnabledBool = EditorGUILayout.Toggle(m_ExportEnabledGuiContent, m_enableExport);
-            if (exportEnabledBool != m_enableExport)
-            {
-                var prop = SchemaSerializedObject.FindProperty("m_enableExport");
-                prop.boolValue = exportEnabledBool;
-                SchemaSerializedObject.ApplyModifiedProperties();
-            }
-
-            var exportTargetBool = EditorGUILayout.Toggle(m_ExportCatalogForBuildTarget, m_exportForBuildTargets);
-            if (exportTargetBool != m_exportForBuildTargets)
-            {
-                var prop = SchemaSerializedObject.FindProperty("m_exportForBuildTargets");
-                prop.boolValue = exportTargetBool;
-                SchemaSerializedObject.ApplyModifiedProperties();
-            }
-
-            if (ExportForBuildTargets)
-            {
-
-                string buttonText = string.Join(", ", BuildTargetsForCatalog);
-
-                Rect fieldRect = EditorGUILayout.GetControlRect();
-                Rect dropdownRect = EditorGUI.PrefixLabel(fieldRect, m_ExportCatalogForBuildTargets);
-
-                if (EditorGUI.DropdownButton(dropdownRect, new GUIContent (buttonText), FocusType.Passive))
+            if (Group != null) { 
+                if (Group.HasSchema<BundledAssetGroupSchema>() && IsBuildVarExcluded(Group.GetSchema<BundledAssetGroupSchema>().BuildPath.GetName(Group.Settings)))
                 {
-                    try
+                    AddressablesGUIUtility.DrawErrorBoxWithLink(
+                        $"This group is using one of the forbidden Build Path variables (or <custom>) : [{Group.GetSchema<BundledAssetGroupSchema>().BuildPath.GetName(Group.Settings)}], consider using a specific Build Path Variable for it.",
+                        "Read more...",
+                        "https://github.com/al3ks1s/AddressablesReferencer/blob/main/Documentation~/Addressables%20Referencer%20Usage.md#export-catalog-to-build-location-schema");
+                    GUILayout.Space(6);
+                }
+
+                if (!AreSchemaSynchronized())
+                {
+
+                    var unSyncGroups = AddressableAssetSettingsDefaultObject.Settings.groups
+                        .Where(g => g != null)
+                        .Where(g => g.HasSchema<ExportCatalogSchema>() && g.HasSchema<BundledAssetGroupSchema>())
+                        .Where(g => g.GetSchema<BundledAssetGroupSchema>().BuildPath.Id == Group.GetSchema<BundledAssetGroupSchema>().BuildPath.Id)
+                        .ToList();
+
+
+                    AddressablesGUIUtility.DrawErrorBoxWithLink(
+                        $"The groups [{string.Join(", ", unSyncGroups.Except(new List<AddressableAssetGroup>() { unSyncGroups.Last() }).Select(g => g.Name))} and {unSyncGroups.Last().Name}] have the same Build Path Variable but different export options. The build pipeline will merge them into the broadest possible options. Please synchronize your Export Schemas to avoid unexpected errors.",
+                        "Read more...",
+                        "https://github.com/al3ks1s/AddressablesReferencer/blob/main/Documentation~/Addressables%20Referencer%20Usage.md#export-catalog-to-build-location-schema");
+                    GUILayout.Space(6);
+                }
+
+                var exportEnabledBool = EditorGUILayout.Toggle(m_ExportEnabledGuiContent, m_enableExport);
+                if (exportEnabledBool != m_enableExport)
+                {
+                    var prop = SchemaSerializedObject.FindProperty("m_enableExport");
+                    prop.boolValue = exportEnabledBool;
+                    SchemaSerializedObject.ApplyModifiedProperties();
+                }
+
+                var exportTargetBool = EditorGUILayout.Toggle(m_ExportCatalogForBuildTarget, m_exportForBuildTargets);
+                if (exportTargetBool != m_exportForBuildTargets)
+                {
+                    var prop = SchemaSerializedObject.FindProperty("m_exportForBuildTargets");
+                    prop.boolValue = exportTargetBool;
+                    SchemaSerializedObject.ApplyModifiedProperties();
+                }
+
+                if (ExportForBuildTargets)
+                {
+
+                    string buttonText = string.Join(", ", BuildTargetsForCatalog);
+
+                    Rect fieldRect = EditorGUILayout.GetControlRect();
+                    Rect dropdownRect = EditorGUI.PrefixLabel(fieldRect, m_ExportCatalogForBuildTargets);
+
+                    if (EditorGUI.DropdownButton(dropdownRect, new GUIContent (buttonText), FocusType.Passive))
                     {
-                        PopupWindow.Show(dropdownRect, new BuildTargetPopup(this));
-                    }
-                    catch (Exception e)
-                    {
+                        try
+                        {
+                            PopupWindow.Show(dropdownRect, new BuildTargetPopup(this));
+                        }
+                        catch (Exception e)
+                        {
+                        }
                     }
                 }
             }

@@ -410,12 +410,12 @@ namespace AddressableReferencer.Editor.Analyzer
         }
         public void CreateSceneGroup()
         {
-            var SceneGroup = AddressableAssetSettingsDefaultObject.Settings.FindGroup(g => g.Name == $"Base Game Scenes");
+            var SceneGroup = AddressableAssetSettingsDefaultObject.Settings.FindGroup(g => g.Name == $"Reference - Base Game Scenes");
 
             if (SceneGroup == null)
             {
                 SceneGroup = AddressableAssetSettingsDefaultObject.Settings.CreateGroup(
-                    $"Base Game Scenes",
+                    $"Reference - Base Game Scenes",
                     false,
                     true,
                     true,
@@ -543,12 +543,12 @@ namespace AddressableReferencer.Editor.Analyzer
 
         public static AddressableAssetGroup CreateOrGetGroup(string name, BundledAssetGroupSchema.BundlePackingMode mode)
         {
-            var assetGroup = AddressableAssetSettingsDefaultObject.Settings.FindGroup(g => g.Name == $"{name} (Reference)" && g.IsReferenceGroup());
+            var assetGroup = AddressableAssetSettingsDefaultObject.Settings.FindGroup(g => g.Name == $"Reference - {name}" && g.IsReferenceGroup());
 
             if (assetGroup == null)
             {
                 assetGroup = AddressableAssetSettingsDefaultObject.Settings.CreateGroup(
-                    $"{name} (Reference)",
+                    $"Reference - {name}",
                     false,
                     true,
                     true,
