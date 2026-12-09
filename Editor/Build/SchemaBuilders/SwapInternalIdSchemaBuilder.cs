@@ -72,8 +72,11 @@ namespace AddressableReferencer.Editor.Build.SchemaBuilders
             if (AddressableReferencerDefaultObject.Settings.UseBaseGameBuiltinAssets)
             {
                 bool stripHashFromBundleLocation = false;
-                if (aaContext.Settings.DefaultGroup.HasSchema<BundledAssetGroupSchema>())
-                    stripHashFromBundleLocation = aaContext.Settings.DefaultGroup.GetSchema<BundledAssetGroupSchema>().BundleNaming == BundledAssetGroupSchema.BundleNamingStyle.NoHash;
+
+                var sharedBundle = aaContext.Settings.SharedBundleSettings == SharedBundleSettings.DefaultGroup ? aaContext.Settings.DefaultGroup : aaContext.Settings.GetSharedBundleGroup();
+
+                if (sharedBundle.HasSchema<BundledAssetGroupSchema>())
+                    stripHashFromBundleLocation = sharedBundle.GetSchema<BundledAssetGroupSchema>().BundleNaming == BundledAssetGroupSchema.BundleNamingStyle.NoHash;
 
                 if (aaContext.internalToOutputBundleName.TryGetValue(IResourceLocationExtension.GetBuiltInBundleName(aaContext), out var outputBundleName))
                 {
