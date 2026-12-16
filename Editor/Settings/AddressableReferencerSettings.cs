@@ -29,6 +29,8 @@ namespace AddressableReferencer.Editor.Settings
             return ars;
         }
 
+        public bool AutoUpdate;
+
 
         [SerializeField]
         private string m_ExternalStreamingAssetsFolder;
