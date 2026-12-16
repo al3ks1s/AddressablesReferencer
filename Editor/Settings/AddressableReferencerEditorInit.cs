@@ -26,31 +26,45 @@ namespace AddressableReferencer.Editor.Settings
 
         private static void UpdateReferencer()
         {
-            if (AddressableReferencerDefaultObject.SettingsExists)
+
+
+            if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
+                return;
+
+            if (SessionState.GetBool("AddressableReferencerUpdateChecked", false)) return;
+            SessionState.SetBool("AddressableReferencerUpdateChecked", true);
+
+            if (!AddressableReferencerDefaultObject.SettingsExists)
+                return;
+
+            if (!EditorPrefs.GetBool("AddressableReferencerAutomaticUpdateInitialized"))
             {
-
-                if (!EditorPrefs.GetBool("AddressableReferencerAutomaticUpdateInitialized"))
-                {
-                    AddressableReferencerDefaultObject.Settings.AutoUpdate = EditorUtility.DisplayDialog("AddressablesReferencer - Automatic Update", "Do you want to enable automatic updates for AddressablesReferencer? \n\nThis can later be changed in the AddressableReferencerSetting at Assets/AddressableReferencerData", "Yes", "No");
-                    EditorPrefs.SetBool("AddressableReferencerAutomaticUpdateInitialized", true);
-                }
-
-                if (!AddressableReferencerDefaultObject.Settings.AutoUpdate)
-                    return;
-
-                var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(AddressableReferencerEditorInit).Assembly);
-                if (info.source == PackageSource.Local || info.source == PackageSource.LocalTarball)
-                    return;
-
-                TryFetchGitVersion(info.repository.url, out var gitVersion, info.git.revision);
-
-                if (info.version == gitVersion)
-                    return;
-
-                Debug.Log($"{info.name} has a new version available. Installing version {gitVersion}");
-                Client.AddAndRemove(new string[] { info.repository.url });
-
+                AddressableReferencerDefaultObject.Settings.AutoUpdate = EditorUtility.DisplayDialog("AddressablesReferencer - Automatic Update", "Do you want to enable automatic updates for AddressablesReferencer? (Only applies from Git source)\n\nThis can later be changed in the AddressableReferencerSetting at Assets/AddressableReferencerData", "Yes", "No");
+                EditorPrefs.SetBool("AddressableReferencerAutomaticUpdateInitialized", true);
+                EditorUtility.SetDirty(AddressableReferencerDefaultObject.Settings);
+                AssetDatabase.SaveAssets();
             }
+
+            if (!AddressableReferencerDefaultObject.Settings.AutoUpdate)
+                return;
+
+            var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(AddressableReferencerEditorInit).Assembly);
+            if (info == null || info.source != PackageSource.Git || info.git == null)
+                return;
+
+            var revision = string.IsNullOrEmpty(info.git.revision) ? "main" : info.git.revision;
+            if (!TryFetchGitVersion(info.repository.url, out var gitVersion, info.git.revision))
+                return;
+
+            if (!System.Version.TryParse(info.version, out var local) || !System.Version.TryParse(gitVersion, out var remote) || remote <= local)
+                return;
+
+
+            var url = string.IsNullOrEmpty(info.git.revision) ? $"{info.repository.url}" : $"{info.repository.url}#{info.git.revision}";
+
+            Debug.Log($"{info.name} has a new version available. Installing version {gitVersion} from {url}");
+            Client.Add(url);
+
         }
 
         public static bool TryFetchGitVersion(string gitUrl, out string version, string branch = "main")
