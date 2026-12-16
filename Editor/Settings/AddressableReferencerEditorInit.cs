@@ -69,7 +69,7 @@ namespace AddressableReferencer.Editor.Settings
                 return;
 
 
-            var url = string.IsNullOrEmpty(info.git.revision) ? $"{info.repository.url}" : $"{info.repository.url}#{info.git.revision}";
+            var url = string.IsNullOrEmpty(info.git.revision) ? $"{info.repository.url}.git" : $"{info.repository.url}.git#{info.git.revision}";
 
             Debug.Log($"{info.name} has a new version available. Installing version {gitVersion} from {url}");
 
