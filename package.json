@@ -1,6 +1,6 @@
 {
   "name": "fr.al3ks1s.addressablereferencer",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "displayName": "Addressable Referencer",
   "description": "An ad9s addon to build asset bundles against already existing bundles. This project aims to provide modders a way to reduce the size of their bundles by referencing the base game's bundles.",
   "unity": "6000.0",
@@ -8,8 +8,7 @@
   "changelogUrl": "https://github.com/al3ks1s/AddressablesReferencer/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/al3ks1s/AddressablesReferencer/blob/main/LICENCE.md",
   "dependencies": {
-    "com.unity.addressables": "3.1.0",
-    "com.unity.nuget.newtonsoft-json" : "3.2.1"
+    "com.unity.addressables": "3.1.0"
  },
   "keywords": [
     "asset",
@@ -23,7 +22,7 @@
   "repository": {
     "url": "https://github.com/al3ks1s/AddressablesReferencer",
     "type": "git",
-    "revision": "1.3.1"
+    "revision": "1.3.2"
   },
   "author": {
     "name": "Al3ks1s",

@@ -12,6 +12,12 @@ namespace AddressableReferencer.Editor.Settings
     public class AddressableReferencerEditorInit : ScriptableObject
     {
 
+        [Serializable]
+        private class PackageVersionInfo
+        {
+            public string version;
+        }
+
         private const string m_EditorInitializedBoolName = nameof(m_EditorInitializedBoolName);
 
         static AddressableReferencerEditorInit()
@@ -89,9 +95,12 @@ namespace AddressableReferencer.Editor.Settings
                 }
 #endif
 
-                var json = request.downloadHandler.text;
-                var packageContents = JObject.Parse(json);
-                version = packageContents["version"].Value<string>();
+                var info = JsonUtility.FromJson<PackageVersionInfo>(request.downloadHandler.text);
+                version = info.version;
+
+                if (info == null || string.IsNullOrEmpty(info.version))
+                    return false;
+
                 return true;
             }
             catch (Exception e)
