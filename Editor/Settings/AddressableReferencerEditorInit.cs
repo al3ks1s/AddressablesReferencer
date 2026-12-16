@@ -40,9 +40,6 @@ namespace AddressableReferencer.Editor.Settings
             if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
 
-            if (SessionState.GetBool("AddressableReferencerUpdateChecked", false)) return;
-            SessionState.SetBool("AddressableReferencerUpdateChecked", true);
-
             if (!AddressableReferencerDefaultObject.SettingsExists)
                 return;
 
@@ -56,6 +53,9 @@ namespace AddressableReferencer.Editor.Settings
 
             if (!AddressableReferencerDefaultObject.Settings.AutoUpdate)
                 return;
+
+            if (SessionState.GetBool("AddressableReferencerUpdateChecked", false)) return;
+            SessionState.SetBool("AddressableReferencerUpdateChecked", true);
 
             var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(AddressableReferencerEditorInit).Assembly);
             if (info == null || info.source != PackageSource.Git || info.git == null)
