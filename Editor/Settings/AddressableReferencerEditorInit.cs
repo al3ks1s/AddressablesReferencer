@@ -31,7 +31,7 @@ namespace AddressableReferencer.Editor.Settings
 
                 if (!EditorPrefs.GetBool("AddressableReferencerAutomaticUpdateInitialized"))
                 {
-                    AddressableReferencerDefaultObject.Settings.AutoUpdate = EditorUtility.DisplayDialog("AddressablesReferencer - Automatic Update", "Do you want to enable automatic updates for AddressablesReferencer? \n\nThis can later be changed in the WeaverSDKSettings at Assets/WorldWeaverData", "Yes", "No");
+                    AddressableReferencerDefaultObject.Settings.AutoUpdate = EditorUtility.DisplayDialog("AddressablesReferencer - Automatic Update", "Do you want to enable automatic updates for AddressablesReferencer? \n\nThis can later be changed in the AddressableReferencerSetting at Assets/AddressableReferencerData", "Yes", "No");
                     EditorPrefs.SetBool("AddressableReferencerAutomaticUpdateInitialized", true);
                 }
 
