@@ -27,7 +27,10 @@ namespace AddressableReferencer.Editor.Settings
                 AddressableReferencerDefaultObject.InitialSetup();
             }
 
-            UpdateReferencer();
+            EditorApplication.delayCall += () =>
+            {
+                UpdateReferencer();
+            };
         }
 
         private static void UpdateReferencer()
@@ -70,10 +73,8 @@ namespace AddressableReferencer.Editor.Settings
 
             Debug.Log($"{info.name} has a new version available. Installing version {gitVersion} from {url}");
 
-            EditorApplication.delayCall += () =>
-            {
-                Client.Add(url);
-            };
+            Client.Add(url);
+
 
         }
 
